@@ -1,42 +1,13 @@
-import discord
-from discord.ext import commands
-import os
-import random
-
-intents = discord.Intents.default()
-intents.members = True
-intents.message_content = True
-
-bot = commands.Bot(command_prefix="!", intents=intents)
-
-@bot.event
-async def on_ready():
-    print(f"Naka-online na si {bot.user}!")
-    await bot.change_presence(activity=discord.Game(name="!help | Kayelizvavies"))
-
 @bot.event
 async def on_member_join(member):
-    channel = discord.utils.get(member.guild.text_channels, name="welcome")
+    channel = discord.utils.get(member.guild.channels, name="welcome")
     if channel:
-        await channel.send(f"Welcome sa bahay ni Kayeliz, {member.mention}! 💖")
-
-@bot.command()
-async def hello(ctx):
-    await ctx.send(f"Hello {ctx.author.mention}! Kamusta ka? 💖")
-
-@bot.command()
-async def hug(ctx, member: discord.Member = None):
-    if member is None:
-        await ctx.send("Sino huhug-in ko? Mention mo siya! Ex: `!hug @name`")
-    else:
-        await ctx.send(f"{ctx.author.mention} niyakap si {member.mention} ng mahigpit! 🤗💖")
-
-@bot.command()
-async def ship(ctx, member1: discord.Member = None, member2: discord.Member = None):
-    if member1 is None or member2 is None:
-        await ctx.send("Gamitin mo ganito: `!ship @person1 @person2`")
-    else:
-        percent = random.randint(1, 100)
-        await ctx.send(f"💘 {member1.mention} + {member2.mention} = **{percent}%** match! {'PERFECT MATCH! 💖' if percent > 80 else 'May pag-asa pa! 🥺'}")
-
-bot.run(os.getenv("DISCORD_TOKEN"))
+        embed = discord.Embed(
+            title="Uy, Pasok na! 💖",
+            description=f"Welcome to **KAYELIZ'S** community, {member.mention}! 💖✨\nSuper happy kami na nandito ka na! Pero bago ka makapag-explore, kailangan mo muna mag-verify!\n\n**📌 1. MAG-VERIFY KA MUNA!**\nPunta ka sa **#verify** at pindutin mo yung verify button doon. Super dali lang nun, isang pindot lang! Para siguraduhin na totoong tao ka at safe yung server natin.\n\n**📌 2. NO ACCESS PAG HINDI VERIFIED!**\nHangga't hindi ka pa verified, hindi mo pa makikita yung ibang channels at hindi ka pa makakapag-chat. Naka-lock muna lahat sayo! Once na nag-verify ka na, automatic na mag-o-open lahat!\n\n**📌 3. BASAHIN MO YUNG RULES!**\nBasahin mo muna yung **#rules** ha. Bawal ang toxic, bawal ang bastos, bawal ang away, bawal ang spam. Dito sa **KAYELIZ'S**, respect lang tayo palagi!\n\nKapag verified ka na, welcome ka na talaga sa family! Enjoy ka dito, bestie! 💖",
+            color=0xFF69B4
+        )
+        embed.set_image(url="attachment://received_1378276120927648.jpeg")
+        embed.set_footer(text="Welcome ulit sa KAYELIZ'S! 💖")
+        file = discord.File("received_1378276120927648.jpeg", filename="received_1378276120927648.jpeg")
+        await channel.send(embed=embed, file=file)
