@@ -1,3 +1,17 @@
+import discord
+from discord.ext import commands
+import os
+
+intents = discord.Intents.default()
+intents.members = True
+intents.message_content = True
+
+bot = commands.Bot(command_prefix="!", intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f"Logged in as {bot.user} 💖")
+
 @bot.event
 async def on_member_join(member):
     channel = discord.utils.get(member.guild.channels, name="welcome")
@@ -11,3 +25,5 @@ async def on_member_join(member):
         embed.set_footer(text="Welcome ulit sa KAYELIZ'S! 💖")
         file = discord.File("received_1378276120927648.jpeg", filename="received_1378276120927648.jpeg")
         await channel.send(embed=embed, file=file)
+
+bot.run(os.getenv("DISCORD_TOKEN"))
